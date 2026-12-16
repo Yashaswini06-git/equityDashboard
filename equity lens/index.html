@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EquityLens | Access Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>EquityLens</h1>
+        <p>Sports Access & Equity Dashboard</p>
+    </div>
+    <span class="notice">SIMULATED DATA • DEMO ONLY</span>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Understanding Equal Access to Sports</h2>
+        <p>Explore opportunities across Grades 6 to 9 through five important access measures.</p>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="filters">
+        <label>Grade
+            <select id="gradeFilter">
+                <option value="All">All Grades</option>
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+            </select>
+        </label>
+
+        <label>Gender
+            <select id="genderFilter">
+                <option value="All">All</option>
+                <option value="Boys">Boys</option>
+                <option value="Girls">Girls</option>
+            </select>
+        </label>
+
+        <button onclick="resetFilters()">Reset Filters</button>
+    </section>
+
+    <section class="dashboard-grid">
+        <div class="panel">
+            <h2>Access by Measure</h2>
+            <p>Comparison of access percentages for boys and girls.</p>
+            <div id="genderChart"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Grade-wise Access</h2>
+            <p>Compare access levels across four grades.</p>
+            <div id="gradeChart"></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Access Heatmap</h2>
+        <p>View the access percentage for every grade and measure.</p>
+        <div id="heatmap"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Equity Comparison Table</h2>
+        <input type="text" id="search" placeholder="Search measures...">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Grade</th>
+                        <th>Measure</th>
+                        <th>Boys %</th>
+                        <th>Girls %</th>
+                        <th>Gap (pp)</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Action Planner</h2>
+        <input id="actionInput" placeholder="Enter an action">
+        <input id="ownerInput" placeholder="Responsible person">
+        <input id="dateInput" type="date">
+        <button onclick="addAction()">Add Action</button>
+        <div id="actionList"></div>
+    </section>
+
+    <section class="panel">
+        <h2>What-if Simulation</h2>
+        <p>Explore how a hypothetical improvement could change access.</p>
+        <label>Improvement: <span id="simValue">10</span>%</label>
+        <input type="range" id="simulation" min="0" max="30" value="10">
+        <h3 id="simulationResult"></h3>
+    </section>
+
+    <section class="panel">
+        <h2>Observations & Recommendations</h2>
+        <div id="observations"></div>
+    </section>
+
+    <button onclick="exportCSV()">Export CSV</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+
+</main>
+
+<footer>
+    <p>EquityLens | Educational Demonstration Only</p>
+    <p>All 240 student records are fictional.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
